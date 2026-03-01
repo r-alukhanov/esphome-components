@@ -257,7 +257,7 @@ enum class DifSignedness {
 const char *toString(DifSignedness s);
 DifSignedness toDifSignedness(const char *s);
 
-enum PrintProperty {
+enum class PrintProperty {
   REQUIRED = 1, // If no data has arrived, then print this field anyway with NaN
                 // or null.
   DEPRECATED = 2, // This field is about to be removed or changed in a newer
@@ -279,17 +279,17 @@ PrintProperty toPrintProperty(const char *s);
 struct PrintProperties {
   PrintProperties(int x) : props_(x) {}
 
-  bool hasREQUIRED() { return props_ & PrintProperty::REQUIRED; }
-  bool hasDEPRECATED() { return props_ & PrintProperty::DEPRECATED; }
-  bool hasSTATUS() { return props_ & PrintProperty::STATUS; }
+  bool hasREQUIRED() { return (props_ & toBit(PrintProperty::REQUIRED)) != 0; }
+  bool hasDEPRECATED() { return (props_ & toBit(PrintProperty::DEPRECATED)) != 0; }
+  bool hasSTATUS() { return (props_ & toBit(PrintProperty::STATUS)) != 0; }
   bool hasINCLUDETPLSTATUS() {
-    return props_ & PrintProperty::INCLUDE_TPL_STATUS;
+    return (props_ & toBit(PrintProperty::INCLUDE_TPL_STATUS)) != 0;
   }
   bool hasINJECTINTOSTATUS() {
-    return props_ & PrintProperty::INJECT_INTO_STATUS;
+    return (props_ & toBit(PrintProperty::INJECT_INTO_STATUS)) != 0;
   }
-  bool hasHIDE() { return props_ & PrintProperty::HIDE; }
-  bool hasUnknown() { return props_ & PrintProperty::Unknown; }
+  bool hasHIDE() { return (props_ & toBit(PrintProperty::HIDE)) != 0; }
+  bool hasUnknown() { return (props_ & toBit(PrintProperty::Unknown)) != 0; }
 
 private:
   int props_;

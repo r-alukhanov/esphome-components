@@ -2328,6 +2328,8 @@ const char *toString(PrintProperty p) {
   return "Unknown";
 }
 
+int toBit(PrintProperty p) { return static_cast<int>(p); }
+
 PrintProperty toPrintProperty(const char *s) {
   if (!strcmp(s, "REQUIRED"))
     return PrintProperty::REQUIRED;
@@ -2352,7 +2354,7 @@ PrintProperties toPrintProperties(std::string s) {
 
   int bits = 0;
   for (auto p : fields) {
-    bits |= toPrintProperty(p.c_str());
+    bits |= toBit(toPrintProperty(p.c_str()));
   }
 
   return bits;
