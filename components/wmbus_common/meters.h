@@ -272,6 +272,12 @@ enum class PrintProperty {
   Unknown = 1024
 };
 
+inline int operator|(PrintProperty a, PrintProperty b) {
+  return static_cast<int>(a) | static_cast<int>(b);
+}
+inline int operator|(int a, PrintProperty b) { return a | static_cast<int>(b); }
+inline int operator|(PrintProperty a, int b) { return static_cast<int>(a) | b; }
+
 int toBit(PrintProperty p);
 const char *toString(PrintProperty p);
 PrintProperty toPrintProperty(const char *s);
